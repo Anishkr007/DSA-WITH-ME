@@ -1,11 +1,16 @@
 class Solution(object):
     def majorityElement(self, nums):
-        mp={}
+        count=0
+        candidate=None
 
-        for i in nums:
-            mp[i]=mp.get(i,0)+1
-
-        for num,count in mp.items():
-            if(count>len(nums)//2):
-                return num 
+        for i in range(len(nums)):
+            if(count==0):
+                candidate=nums[i]
+                count=1
+            elif(nums[i]!=candidate):
+                count-=1
+            elif(nums[i]==candidate):
+                count+=1
+        
+        return candidate
         
