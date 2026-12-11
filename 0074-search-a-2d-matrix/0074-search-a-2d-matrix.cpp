@@ -8,6 +8,7 @@ public:
         int high=n*m-1;
 
         while(low<=high){
+
             int mid=low+(high-low)/2;
 
             int row=mid/m;
@@ -15,7 +16,9 @@ public:
 
             if(matrix[row][col]==target){
                 return true;
-            }else if(matrix[row][col]<target){
+            }
+
+            if(matrix[row][col]<target){
                 low=mid+1;
             }else{
                 high=mid-1;
@@ -23,7 +26,6 @@ public:
         }
 
         return false;
-
 
     }
 };
