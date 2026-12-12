@@ -1,32 +1,31 @@
 class Solution {
 public:
-    void solve(vector<int>&nums,vector<int>&ds,vector<vector<int>>&ans,vector<int>&vis){
-        if(ds.size()==nums.size()){
+    void solve(vector<int>&nums,vector<int>&ds,vector<vector<int>>&ans,vector<int>&freq){
+        if(nums.size()==ds.size()){
             ans.push_back(ds);
-            return ;
+            return;
         }
 
         for(int i=0;i<nums.size();i++){
+            if(freq[i]==0){
+                ds.push_back(nums[i]);
+                freq[i]=1;
 
-            if(vis[i]) continue;
+                solve(nums,ds,ans,freq);
 
-            vis[i]=1;
-            ds.push_back(nums[i]);
-
-            solve(nums,ds,ans,vis);
-            ds.pop_back();
-            vis[i]=0;
+                freq[i]=0;
+                ds.pop_back();
+            }
         }
     }
     vector<vector<int>> permute(vector<int>& nums) {
-    vector<int> ds;
-    int n=nums.size();
-    vector<vector<int>>ans;
+        
+        vector<int>ds;
+        vector<vector<int>>ans;
+        vector<int>freq(nums.size(),0);
 
-    vector<int>vis(n,0);
+        solve(nums,ds,ans,freq);
 
-    solve(nums,ds,ans,vis);
-
-    return ans;
+        return ans;
     }
 };
