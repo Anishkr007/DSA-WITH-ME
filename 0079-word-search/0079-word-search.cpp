@@ -1,33 +1,20 @@
 class Solution {
 public:
-    bool dfs(int r,int c,vector<vector<char>>& board, string word,int index){
-        int n=board.size();
-        int m=board[0].size();
-
-        if(index==word.size()) return true;
-
-        if(r<0 || c<0 ||r>=n || c>=m||board[r][c]!=word[index] ){
-            return false;
+    bool solve(vector<vector<char>>& board, string word,int row,int col,int index){
+        if(index==word.size()){
+            return true;
         }
 
-        char ch=board[r][c];
-        board[r][c]='$';
+        if(row<0 || col<0 || row>=board.size()||col>=board[0].size()||board[row][col]!=word[index]) return false;
 
-        int delrow[]={-1,0,0,1};
-        int delcol[]={0,-1,1,0};
+        char ch=board[row][col];
+        board[row][col]='#';
 
-        for(int i=0;i<4;i++){
-            int nr=r+delrow[i];
-            int nc=c+delcol[i];
+        bool found=solve(board,word,row+1,col,index+1)||solve(board,word,row-1,col,index+1)||solve(board,word,row,col+1,index+1)||solve(board,word,row,col-1,index+1);
 
-            if(dfs(nr,nc,board,word,index+1)){
-                return true;
-            }
-        }
+        board[row][col]=ch;
 
-        board[r][c]=ch;
-
-        return false;
+        return found;
     }
     bool exist(vector<vector<char>>& board, string word) {
         int n=board.size();
@@ -35,12 +22,15 @@ public:
 
         for(int i=0;i<n;i++){
             for(int j=0;j<m;j++){
-                if(dfs(i,j,board,word,0)){
-                    return true;
+               if( solve(board,word,i,j,0)){
+                return true;
+
                 }
             }
         }
 
         return false;
+
+
     }
 };
