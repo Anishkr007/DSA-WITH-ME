@@ -1,7 +1,5 @@
 # Write your MySQL query statement below
-
-
-SELECT name as Employee
-from Employee e1
-where e1.salary>(select e2.salary from Employee e2
-                    where e2.id=e1.managerId);
+SELECT e.name as Employee from Employee e
+inner join Employee m
+on e.managerId=m.id
+where e.salary>m.salary 
